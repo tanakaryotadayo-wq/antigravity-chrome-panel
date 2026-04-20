@@ -1,0 +1,334 @@
+/* Segoe UI is a system font — no external import needed */
+
+:root {
+  --vscode-sideBar-background: #0f0817;
+  --vscode-editor-foreground: #e5d9f2;
+  --vscode-descriptionForeground: #a38bbb;
+  --vscode-input-background: #1d102e;
+  --vscode-input-foreground: #f3ebff;
+  --vscode-focusBorder: #9d4edd;
+  --vscode-button-background: #5a189a;
+  --vscode-button-foreground: #ffffff;
+  --vscode-button-hoverBackground: #7b2cbf;
+  --vscode-textLink-foreground: #c77dff;
+  --vscode-badge-background: #7b2cbf;
+  --vscode-badge-foreground: #ffffff;
+  --vscode-widget-border: #351a5e;
+  --vscode-editorWidget-background: #140b20;
+  --vscode-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", sans-serif;
+  --neon-glow: 0 0 10px rgba(157, 78, 221, 0.4);
+}
+
+/* Glassmorphism & Transitions (0.1秒の『動いた感』) */
+.btn-accept, .icon-btn, .tool-btn {
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-accept:hover {
+  box-shadow: var(--neon-glow);
+  transform: translateY(-1px);
+}
+.icon-btn:hover {
+  box-shadow: inset 0 0 8px rgba(157, 78, 221, 0.3);
+}
+.input-wrapper {
+  transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+.input-wrapper:focus-within {
+  box-shadow: 0 0 12px rgba(157, 78, 221, 0.25);
+}
+
+/* Chat Bubbles Enhancement */
+.message.user-msg .message-body {
+  background: linear-gradient(135deg, rgba(60, 21, 107, 0.6), rgba(42, 11, 82, 0.8));
+  padding: 10px 14px;
+  border-radius: 8px 8px 0px 8px;
+  border: 1px solid var(--vscode-widget-border);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.05), 0 2px 5px rgba(0,0,0,0.4);
+}
+.message.system-msg .message-body {
+  padding: 10px 14px;
+  border-radius: 0px 8px 8px 8px;
+  background: rgba(25, 12, 38, 0.5);
+  border: 1px solid rgba(157, 78, 221, 0.15);
+}
+
+/* Loading Pulse Indicator */
+.status-indicator.loading {
+  display: inline-block;
+  width: 8px; height: 8px;
+  background: #c77dff;
+  border-radius: 50%;
+  box-shadow: var(--neon-glow);
+  animation: pulse 1s infinite alternate;
+}
+@keyframes pulse {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(1.2); opacity: 1; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--vscode-font-family);
+  background-color: var(--vscode-sideBar-background);
+  color: var(--vscode-editor-foreground);
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Tabs (VS Code Panel Tabs style) */
+.glass-header {
+  display: flex;
+  background-color: var(--vscode-sideBar-background);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0;
+}
+.logo-area { display: none; } /* Hide logo for native VS Code look */
+.tabs {
+  display: flex;
+  gap: 0px;
+  width: 100%;
+  padding: 0 8px;
+}
+.tab {
+  background: transparent;
+  border: none;
+  color: var(--vscode-descriptionForeground);
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  border-bottom: 1px solid transparent;
+}
+.tab.active {
+  color: #ffffff;
+  border-bottom: 1px solid #ffffff;
+}
+
+.content-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.panel {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+}
+.panel.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Chat Interface */
+.chat-history {
+  flex: 1;
+  padding: 20px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Chat Messages */
+.message {
+  display: flex;
+  gap: 12px;
+}
+.avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.avatar img { width: 100%; height: 100%; }
+.message-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.message-header {
+  font-weight: 600;
+  color: var(--vscode-editor-foreground);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.message-body {
+  color: var(--vscode-editor-foreground);
+  word-wrap: break-word;
+}
+.message-body p { margin-bottom: 8px; }
+.message-body p:last-child { margin-bottom: 0; }
+
+/* Widgets */
+.time-widget {
+  color: var(--vscode-descriptionForeground);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.time-widget svg { width: 14px; height: 14px; fill: currentColor; }
+
+.files-modified-widget {
+  margin-top: 12px;
+}
+.files-modified-header {
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.badge {
+  background: var(--vscode-badge-background);
+  color: var(--vscode-badge-foreground);
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+.file-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--vscode-input-background);
+  color: var(--vscode-editor-foreground);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.file-pill:hover { background: #444; }
+.file-pill svg { fill: #dcb67a; width: 14px; height: 14px; }
+
+.diff-preview {
+  margin-top: 8px;
+  background: var(--vscode-editorWidget-background);
+  border: 1px solid var(--vscode-widget-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.diff-header {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--vscode-widget-border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.diff-add { color: #89d185; }
+.diff-sub { color: #f14c4c; }
+.diff-file { color: var(--vscode-descriptionForeground); }
+.diff-body {
+  padding: 8px 10px;
+  color: var(--vscode-descriptionForeground);
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.btn-accept {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  padding: 4px 10px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.btn-accept:hover { background: var(--vscode-button-hoverBackground); }
+
+/* Input Area */
+.chat-input-area {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.input-wrapper {
+  position: relative;
+  border: 1px solid var(--vscode-widget-border);
+  background: var(--vscode-input-background);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+}
+.input-wrapper:focus-within {
+  border-color: var(--vscode-focusBorder);
+}
+textarea {
+  background: transparent;
+  border: none;
+  padding: 10px 10px 4px 10px;
+  color: var(--vscode-input-foreground);
+  font-family: inherit;
+  font-size: 13px;
+  resize: none;
+  outline: none;
+  width: 100%;
+}
+textarea::placeholder { color: #8a8a8a; }
+
+.input-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px 6px 8px;
+}
+.toolbar-left, .toolbar-right {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.tool-btn {
+  background: transparent;
+  border: none;
+  color: var(--vscode-descriptionForeground);
+  padding: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+.tool-btn:hover { background: rgba(255,255,255,0.1); color: var(--vscode-editor-foreground); }
+.tool-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--vscode-descriptionForeground);
+  padding: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.icon-btn:hover { background: rgba(255,255,255,0.1); color: var(--vscode-editor-foreground); }
+.icon-btn svg { width: 16px; height: 16px; fill: currentColor; }

@@ -1,0 +1,31 @@
+{
+  "name": "Antigravity VORTEX & Gemini Chat",
+  "version": "1.1.0",
+  "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzLBz4WFfubqA/bTlNnCA/S+irKm/GxY5thSrWkd0Ic9Caebu58LJUjJVEAEnWEL8hT1DLVECGFD/nRSORiMhQkWtxwK0wqBEUH4knYxxY0wDHZHSE5U4mVIo/ENIo1/wW4gQQ8tjpY7JhzAukeY4sVn/+Lb23L5BN5P0et5zeb3SxXFlkUehLYgF9KqVgpxB9LTrbvSLiagnEBUZWZ/njN7K5nU4B0f7h4XxBlYYIegR0wFbwqDfNf5j2VMPuI79/N9sPR5375Otsqt9pEYZAxnwAEA/ElMAb/oAalHDZfJ3RJJ3luW4fpU3ApyvHQC4SZt8cYPm9j6Be2+FKKhCzQIDAQAB",
+  "description": "Fusion Gate AI OS, VORTEX Code Auditor, and Gemini Code Assist Side Panel",
+  "permissions": [
+    "sidePanel",
+    "contextMenus",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "https://*/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' http://127.0.0.1:* ws://127.0.0.1:* http://localhost:* ws://localhost:*"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open VORTEX Dashboard"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}
